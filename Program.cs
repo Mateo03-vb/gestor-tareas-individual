@@ -62,6 +62,12 @@
                             Console.WriteLine("No hay tareas registradas para marcar.");
                             break;
                         }
+                        Console.Write($"Ingrese el número de tarea a marcar como hecha (1 a {tareas.Count}): ");
+                        if (!int.TryParse(Console.ReadLine(), out int numHecha) || numHecha < 1 || numHecha > tareas.Count)
+                        {
+                            Console.WriteLine("Número de tarea no válido.");
+                            break;
+                        }
                         break;
                     case "4":
                         Console.WriteLine("Opción 4: Pendiente.");
