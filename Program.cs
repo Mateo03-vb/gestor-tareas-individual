@@ -84,6 +84,9 @@
                             Console.WriteLine("Número de tarea no válido.");
                             break;
                         }
+                        string nombreEliminada = tareas[numEliminar - 1].Nombre;
+                        tareas.RemoveAt(numEliminar - 1);
+                        Console.WriteLine($"Tarea '{nombreEliminada}' eliminada correctamente.");
                         break;
                     case "5":
                         salir = true;
