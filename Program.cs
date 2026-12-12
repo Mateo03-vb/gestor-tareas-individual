@@ -78,6 +78,12 @@
                             Console.WriteLine("No hay tareas registradas para eliminar.");
                             break;
                         }
+                        Console.Write($"Ingrese el número de tarea a eliminar (1 a {tareas.Count}): ");
+                        if (!int.TryParse(Console.ReadLine(), out int numEliminar) || numEliminar < 1 || numEliminar > tareas.Count)
+                        {
+                            Console.WriteLine("Número de tarea no válido.");
+                            break;
+                        }
                         break;
                     case "5":
                         salir = true;
