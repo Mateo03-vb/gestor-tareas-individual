@@ -40,7 +40,21 @@
                         Console.WriteLine($"Tarea '{nombreLimpio}' agregada con prioridad {prioridad} y estado pendiente.");
                         break;
                     case "2":
-                        Console.WriteLine("Opción 2: Pendiente.");
+                        if (tareas.Count == 0)
+                        {
+                            Console.WriteLine("No hay tareas registradas.");
+                            break;
+                        }
+                        var ordenadas = tareas
+                            .Select((t, idx) => new { Numero = idx + 1, t.Nombre, t.Prioridad, t.Hecha })
+                            .OrderBy(t => t.Prioridad)
+                            .ToList();
+                        Console.WriteLine("\n--- LISTA DE TAREAS (ORDENADAS POR PRIORIDAD) ---");
+                        foreach (var item in ordenadas)
+                        {
+                            string estado = item.Hecha ? "[X] Hecha" : "[ ] Pendiente";
+                            Console.WriteLine($"{item.Numero}. [Prioridad {item.Prioridad}] {item.Nombre} - {estado}");
+                        }
                         break;
                     case "3":
                         Console.WriteLine("Opción 3: Pendiente.");
