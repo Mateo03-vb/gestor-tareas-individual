@@ -57,7 +57,11 @@
                         }
                         break;
                     case "3":
-                        Console.WriteLine("Opción 3: Pendiente.");
+                        if (tareas.Count == 0)
+                        {
+                            Console.WriteLine("No hay tareas registradas para marcar.");
+                            break;
+                        }
                         break;
                     case "4":
                         Console.WriteLine("Opción 4: Pendiente.");
