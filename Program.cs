@@ -35,8 +35,9 @@
                             Console.WriteLine("Prioridad no válida. Debe ser 1, 2 o 3.");
                             break;
                         }
-                        tareas.Add((nombre.Trim(), prioridad, false));
-                        Console.WriteLine("Tarea agregada correctamente.");
+                        string nombreLimpio = nombre.Trim();
+                        tareas.Add((nombreLimpio, prioridad, false));
+                        Console.WriteLine($"Tarea '{nombreLimpio}' agregada con prioridad {prioridad} y estado pendiente.");
                         break;
                     case "2":
                         Console.WriteLine("Opción 2: Pendiente.");
