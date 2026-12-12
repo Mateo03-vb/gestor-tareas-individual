@@ -68,6 +68,9 @@
                             Console.WriteLine("Número de tarea no válido.");
                             break;
                         }
+                        var tareaActual = tareas[numHecha - 1];
+                        tareas[numHecha - 1] = (tareaActual.Nombre, tareaActual.Prioridad, true);
+                        Console.WriteLine($"Tarea '{tareaActual.Nombre}' marcada como hecha.");
                         break;
                     case "4":
                         Console.WriteLine("Opción 4: Pendiente.");
