@@ -73,7 +73,20 @@
                         Console.WriteLine($"Tarea '{tareaActual.Nombre}' marcada como hecha.");
                         break;
                     case "4":
-                        Console.WriteLine("Opción 4: Pendiente.");
+                        if (tareas.Count == 0)
+                        {
+                            Console.WriteLine("No hay tareas registradas para eliminar.");
+                            break;
+                        }
+                        Console.Write($"Ingrese el número de tarea a eliminar (1 a {tareas.Count}): ");
+                        if (!int.TryParse(Console.ReadLine(), out int numEliminar) || numEliminar < 1 || numEliminar > tareas.Count)
+                        {
+                            Console.WriteLine("Número de tarea no válido.");
+                            break;
+                        }
+                        string nombreEliminada = tareas[numEliminar - 1].Nombre;
+                        tareas.RemoveAt(numEliminar - 1);
+                        Console.WriteLine($"Tarea '{nombreEliminada}' eliminada correctamente.");
                         break;
                     case "5":
                         salir = true;
