@@ -45,6 +45,10 @@
                             Console.WriteLine("No hay tareas registradas.");
                             break;
                         }
+                        var ordenadas = tareas
+                            .Select((t, idx) => new { Numero = idx + 1, t.Nombre, t.Prioridad, t.Hecha })
+                            .OrderBy(t => t.Prioridad)
+                            .ToList();
                         break;
                     case "3":
                         Console.WriteLine("Opción 3: Pendiente.");
