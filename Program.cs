@@ -22,7 +22,19 @@
                 switch (opcion)
                 {
                     case "1":
-                        Console.WriteLine("Opción 1: Pendiente.");
+                        Console.Write("Ingrese el nombre de la tarea: ");
+                        string nombre = Console.ReadLine() ?? string.Empty;
+                        if (string.IsNullOrWhiteSpace(nombre))
+                        {
+                            Console.WriteLine("El nombre de la tarea no puede estar vacío.");
+                            break;
+                        }
+                        Console.Write("Ingrese la prioridad (1 = Alta, 2 = Media, 3 = Baja): ");
+                        if (!int.TryParse(Console.ReadLine(), out int prioridad) || prioridad < 1 || prioridad > 3)
+                        {
+                            Console.WriteLine("Prioridad no válida. Debe ser 1, 2 o 3.");
+                            break;
+                        }
                         break;
                     case "2":
                         Console.WriteLine("Opción 2: Pendiente.");
