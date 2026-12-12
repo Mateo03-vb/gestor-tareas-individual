@@ -73,7 +73,11 @@
                         Console.WriteLine($"Tarea '{tareaActual.Nombre}' marcada como hecha.");
                         break;
                     case "4":
-                        Console.WriteLine("Opción 4: Pendiente.");
+                        if (tareas.Count == 0)
+                        {
+                            Console.WriteLine("No hay tareas registradas para eliminar.");
+                            break;
+                        }
                         break;
                     case "5":
                         salir = true;
